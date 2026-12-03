@@ -16,3 +16,16 @@ The file reader uses the existing JavaScript parser and shared module-site API, 
 Unlike the former heuristic scan, malformed or parser-unsupported syntax refuses instead of yielding partial import evidence. The real installed-package inspector already runs native syntax checks and skips invalid files before reading references; parser limits remain explicit rather than a conformant empty closure. The NDJSON face uses the current Function owner.
 
 This source prerequisite is qualified with authentic local source/archive suppliers; existing declared historical suppliers and registry availability are not a frozen installation or release claim.
+
+## Resolve Node ESM imports from a specific importer
+
+The `./node-import-resolution` subpath exposes
+`withNodeImportResolution(observe)`. The callback receives an asynchronous
+`resolve(specifier, parentURL)` function and may reuse it for a complete
+observation. Supply an absolute file URL for the importer, which need not
+exist. The result is a module URL. A file URL can refer to an absent file or
+to a directory, so callers that admit usable files must check the result.
+
+The resolver applies Node's `node` and `import` conditions in one scoped
+child process. It resolves URLs without executing target modules. Its
+standalone subpath has been exercised with Node 22.18 and Node 24.

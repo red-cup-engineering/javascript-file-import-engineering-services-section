@@ -8,7 +8,8 @@
   },
   "type": "module",
   "exports": {
-    "./read-javascript-file-imports": "./scripts/read-javascript-file-imports.mjs"
+    "./read-javascript-file-imports": "./scripts/read-javascript-file-imports.mjs",
+    "./node-import-resolution": "./src/node-import-resolution.mjs"
   },
   "dependencies": {
     "@red-cup-engineering/computer-file-engineering-services-section": "^0.8.8",
@@ -30,6 +31,7 @@
   },
   "files": [
     "scripts",
+    "src",
     "data/records",
     "package.json"
   ]
